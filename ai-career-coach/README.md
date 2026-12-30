@@ -1,9 +1,7 @@
 # EDITH — AI Career Coach with Next.js, Neon DB, Tailwind, Prisma, Inngest, and Shadcn UI
-## https://youtu.be/UbXpRv5ApKA
 
-![EDITH](https://github.com/user-attachments/assets/eee79242-4056-4d19-b655-2873788979e1)
 
-### Make sure to create a `.env` file with following variables -
+-
 
 ```
 DATABASE_URL=
