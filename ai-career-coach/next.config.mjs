@@ -1,11 +1,20 @@
 /** @type {import('next').NextConfig} */
+const codespacesName = process.env.CODESPACE_NAME;
+const forwardingDomain = process.env.GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN;
+const allowedOrigins =
+  codespacesName && forwardingDomain
+    ? [
+        "localhost:3000",
+        ...[3000, 3001].map(
+          (port) => `${codespacesName}-${port}.${forwardingDomain}`
+        ),
+      ]
+    : ["localhost:3000"];
+
 const nextConfig = {
   experimental: {
     serverActions: {
-      allowedOrigins: [
-        "bookish-funicular-q76qxpgw74j6h454v-3000.app.github.dev",
-        "localhost:3000",
-      ],
+      allowedOrigins,
     },
   },
   images: {

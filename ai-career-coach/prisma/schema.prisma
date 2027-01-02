@@ -23,10 +23,26 @@ model User {
   experience    Int?      // Years of experience
   
   // Relations
-  skills        String[]  // Array of skills
-  assessments   Assessment[]
-  resume        Resume?
-  coverLetter   CoverLetter[]
+  skills         String[]  // Array of skills
+  assessments    Assessment[]
+  mockInterviews MockInterview[]
+  resume         Resume?
+  coverLetter    CoverLetter[]
+}
+
+model MockInterview {
+  id              String   @id @default(cuid())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role            String
+  experienceLevel String
+  focus           String
+  transcript      Json
+  feedback        Json
+  totalScore      Float
+  createdAt       DateTime @default(now())
+
+  @@index([userId, createdAt])
 }
 
 model Assessment {

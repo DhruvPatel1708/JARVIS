@@ -41,9 +41,62 @@ export async function generateQuiz() {
   `;
 
   try {
-    const text = await generateGeminiText(prompt);
-    const cleanedText = text.replace(/```(?:json)?\n?/g, "").trim();
-    const quiz = JSON.parse(cleanedText);
+    const text = await generateGeminiText(prompt, {
+      type: "text",
+      mime_type: "application/json",
+      schema: {
+        type: "object",
+        properties: {
+          questions: {
+            type: "array",
+            minItems: 10,
+            maxItems: 10,
+            items: {
+              type: "object",
+              properties: {
+                question: { type: "string" },
+                options: {
+                  type: "array",
+                  minItems: 4,
+                  maxItems: 4,
+                  items: { type: "string" },
+                },
+                correctAnswer: { type: "string" },
+                explanation: { type: "string" },
+              },
+              required: [
+                "question",
+                "options",
+                "correctAnswer",
+                "explanation",
+              ],
+            },
+          },
+        },
+        required: ["questions"],
+      },
+    });
+    const quiz = JSON.parse(text);
+
+    if (
+      !quiz ||
+      typeof quiz !== "object" ||
+      !Array.isArray(quiz.questions) ||
+      quiz.questions.length !== 10 ||
+      !quiz.questions.every(
+        (question) =>
+          question !== null &&
+          typeof question === "object" &&
+          typeof question.question === "string" &&
+          Array.isArray(question.options) &&
+          question.options.length === 4 &&
+          question.options.every((option) => typeof option === "string") &&
+          question.options.includes(question.correctAnswer) &&
+          typeof question.explanation === "string"
+      )
+    ) {
+      throw new Error("Gemini returned an invalid quiz structure");
+    }
 
     return quiz.questions;
   } catch (error) {

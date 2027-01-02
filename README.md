@@ -1,37 +1,21 @@
 # JARVIS
 
-JARVIS includes an AI career coaching web app in `ai-career-coach/`.
+JARVIS includes an AI career coaching web app in [`ai-career-coach/`](./ai-career-coach/).
 
-## Clone and run
+## Quick start
 
 ```bash
 git clone https://github.com/DhruvPatel1708/JARVIS.git
 cd JARVIS/ai-career-coach
 npm install
 cp .env.example .env
-npm run dev
 ```
 
-Create `ai-career-coach/.env.example` locally with the required environment variable names and replace the placeholders with your own values:
-
-```env
-DATABASE_URL=
-NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=
-CLERK_SECRET_KEY=
-NEXT_PUBLIC_CLERK_SIGN_IN_URL=/sign-in
-NEXT_PUBLIC_CLERK_SIGN_UP_URL=/sign-up
-NEXT_PUBLIC_CLERK_SIGN_IN_FALLBACK_REDIRECT_URL=/onboarding
-NEXT_PUBLIC_CLERK_SIGN_UP_FALLBACK_REDIRECT_URL=/onboarding
-GEMINI_API_KEY=
-```
-
-Then run:
+Edit `.env` with your database, Clerk, and Gemini credentials. ElevenLabs credentials are optional if you only want to try the demo interview. See the [career coach setup guide](./ai-career-coach/README.md) for details.
 
 ```bash
-npm install
-npx prisma generate
-npx prisma db push
+npx prisma migrate deploy
 npm run dev
 ```
 
-Open `http://localhost:3000`.
+Open [http://localhost:3000](http://localhost:3000).
